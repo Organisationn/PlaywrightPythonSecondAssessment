@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache
+venv/
+.venv/
+venv1/
+env/
+.env
+reports/
+test-results/
+report*.html

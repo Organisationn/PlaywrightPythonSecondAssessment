@@ -5,7 +5,7 @@ class PurchasePage:
         self.page=page
         self.purchaseflight_button = page.locator('input[value="Purchase Flight"]')
 
-    def book_flight(self, data):
+    def book_flight(self, data:dict):
         fields = {
             "inputName": data["fullname"],
             "address": data["address"],
@@ -18,8 +18,9 @@ class PurchasePage:
             "nameOnCard": data["nameoncard"]
         }
         for fieldId,value in fields.items():
+            print(f"Filling field: {fieldId} with value: {value}")
             self.page.locator(f'input[id="{fieldId}"]').fill(value)
     def click_purchase_flight(self):
         self.purchaseflight_button.click()
     def verify_message(self, message):
-        expect(self.page.locator(f'//*[contains(text(),"{message}")]'))
+        expect(self.page.locator(f'//*[contains(text(),"{message}")]')).to_be_visible()

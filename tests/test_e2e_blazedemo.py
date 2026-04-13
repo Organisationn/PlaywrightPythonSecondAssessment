@@ -11,9 +11,9 @@ def get_json_data():
 
 @pytest.mark.parametrize("user",get_json_data())
 def test_e2e_demo(page:Page,base_url:str,user):
-    home_page=HomePage(page)
-    flight_page=FlightsPage(page)
-    purchase_page=PurchasePage(page)
+    home_page = HomePage(page)
+    flight_page = FlightsPage(page)
+    purchase_page = PurchasePage(page)
     page.goto(base_url)
     home_page.choose_departue_destination_cities()
     home_page.click_find_flights()
